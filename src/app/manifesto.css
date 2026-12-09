@@ -1,0 +1,233 @@
+.manifesto-chapter {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
+}
+
+.manifesto-heading {
+  margin-top: 1.15rem;
+}
+
+.manifesto-note {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.manifesto-grid {
+  display: grid;
+  margin-top: clamp(1.7rem, 4vw, 3.5rem);
+}
+
+.manifesto-rows {
+  border-bottom: 1px solid var(--line);
+}
+
+.manifesto-row {
+  border-top: 1px solid var(--line);
+}
+
+.manifesto-row summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: clamp(0.9rem, 2vw, 1.4rem) 0.25rem;
+  font-family: var(--type-display);
+  font-size: clamp(1.6rem, 4.15vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.manifesto-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.manifesto-row summary:focus-visible {
+  outline-offset: -3px;
+  box-shadow: none;
+  color: var(--accent-text);
+}
+
+.manifesto-row[open] summary {
+  color: var(--accent-text);
+}
+
+.manifesto-indicator {
+  display: grid;
+  place-items: center;
+  width: clamp(1.65rem, 3vw, 2.25rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+
+.manifesto-indicator::before,
+.manifesto-indicator::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 35%;
+  height: 1px;
+  background: currentColor;
+}
+
+.manifesto-indicator::after {
+  transform: rotate(90deg);
+}
+
+.manifesto-row[open] .manifesto-indicator::after {
+  visibility: hidden;
+}
+
+.manifesto-row p {
+  max-width: 54ch;
+  padding: 0.05rem 0.25rem 1.35rem;
+  color: var(--muted);
+}
+
+.manifesto-rail {
+  display: none;
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .manifesto-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2.25rem, 5vw, 5rem);
+  }
+
+  .manifesto-row summary:hover {
+    color: var(--accent-text);
+  }
+
+  .manifesto-rail {
+    display: block;
+    position: relative;
+    overflow: clip;
+    border-left: 1px solid var(--line);
+    pointer-events: none;
+  }
+
+  .manifesto-follower {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: min(87%, 27rem);
+    aspect-ratio: 4 / 3;
+  }
+
+  .manifesto-art {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: clip;
+    border-radius: 1rem;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .manifesto-art[data-active] {
+    opacity: 1;
+  }
+
+  .manifesto-art i {
+    position: absolute;
+    display: block;
+  }
+
+  .manifesto-art--curiosity {
+    background: radial-gradient(ellipse at 55% 45%, #969696, #323232 70%);
+  }
+
+  .manifesto-art--curiosity i {
+    inset: var(--lens-inset, 16% 26%);
+    border: 1px solid rgb(246 245 218 / 72%);
+    border-radius: 50%;
+    transform: rotate(var(--lens-angle, -40deg));
+  }
+
+  .manifesto-art--curiosity i:nth-child(2) { --lens-angle: 36deg; }
+  .manifesto-art--curiosity i:nth-child(3) {
+    --lens-inset: 38%;
+    background: radial-gradient(circle at 34% 25%, #e3e3e3, #666666 36%, #313131 77%);
+    box-shadow: 0 0 1.2rem rgb(238 235 183 / 32%);
+  }
+
+  .manifesto-art--purpose {
+    background:
+      linear-gradient(90deg, rgb(65 56 43 / 12%) 1px, transparent 1px) center / 1.4rem 1.4rem,
+      linear-gradient(rgb(65 56 43 / 12%) 1px, transparent 1px) center / 1.4rem 1.4rem,
+      #d3d3d3;
+  }
+
+  .manifesto-art--purpose i {
+    inset: var(--point-inset, 16% 28% 25%);
+    clip-path: polygon(50% 0, 100% 100%, 50% 73%, 0 100%);
+    background: var(--point-color, #4a4a4a);
+    transform: rotate(37deg);
+  }
+
+  .manifesto-art--purpose i:nth-child(2) { --point-inset: 27% 36% 29%; --point-color: #bcbcbc; }
+  .manifesto-art--purpose i:nth-child(3) { --point-inset: 37% 43% 40%; --point-color: #656565; }
+
+  .manifesto-art--complexity {
+    background: radial-gradient(ellipse at 70% 26%, #6b6b6b, #343434 70%);
+  }
+
+  .manifesto-art--complexity i {
+    inset: 27% 12%;
+    border: clamp(0.45rem, 1vw, 0.8rem) solid #969696;
+    border-top-color: #d7d7d7;
+    border-bottom-color: #535353;
+    border-radius: 50%;
+    transform: rotate(var(--knot-angle, 0deg));
+  }
+
+  .manifesto-art--complexity i:nth-child(2) { --knot-angle: 59deg; }
+  .manifesto-art--complexity i:nth-child(3) { --knot-angle: -59deg; }
+
+  .manifesto-art--simplicity {
+    background: radial-gradient(ellipse at center, #ededed, #bebebe);
+  }
+
+  .manifesto-art--simplicity i:first-child {
+    inset: 20% 31%;
+    border: 1px solid #eeeeee;
+    border-radius: 9%;
+    background: linear-gradient(135deg, #b6b6b6, #636363);
+    box-shadow: 0.55rem 0.55rem 0 #494949, 1rem 1rem 1.5rem rgb(41 53 34 / 36%);
+    transform: rotate(-21deg);
+  }
+
+  .manifesto-art--intelligence {
+    background:
+      repeating-linear-gradient(48deg, #353535 0 1px, transparent 1px 1.35rem),
+      linear-gradient(155deg, #737373, #2b2b2b);
+  }
+
+  .manifesto-art--intelligence i {
+    inset: var(--node-inset, 19% 21% 57% 61%);
+    border: 1px solid #d0d0d0;
+    border-radius: 42%;
+    background: radial-gradient(circle at 70% 25%, #e8e8e8, #797979 50%, #464646 90%);
+    box-shadow: 0 0 1rem rgb(198 226 154 / 30%);
+  }
+
+  .manifesto-art--intelligence i:nth-child(2) { --node-inset: 38% 54% 35% 25%; }
+  .manifesto-art--intelligence i:nth-child(3) { --node-inset: 63% 26% 16% 58%; }
+
+  .manifesto-art--learning {
+    background: radial-gradient(ellipse at 68% 24%, #b2b2b2, #4e4e4e 79%);
+  }
+
+  .manifesto-art--learning i {
+    inset: var(--arc-inset, 15% 20%);
+    border: 1px solid #d6d6d6;
+    border-left-color: transparent;
+    border-radius: 50%;
+    transform: rotate(var(--arc-angle, -35deg));
+  }
+
+  .manifesto-art--learning i:nth-child(2) { --arc-inset: 24% 28%; --arc-angle: -5deg; }
+  .manifesto-art--learning i:nth-child(3) { --arc-inset: 34% 36%; --arc-angle: 31deg; }
+}

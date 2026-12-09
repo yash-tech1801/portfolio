@@ -1,0 +1,368 @@
+.playground-chapter {
+  padding-block: var(--section-space);
+  background: color-mix(in srgb, var(--recessed) 45%, transparent);
+  border-block: 1px solid var(--line);
+}
+
+.playground-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.3rem;
+  margin-top: 1rem;
+}
+
+.playground-heading h2 {
+  font-size: clamp(2.35rem, 6.4vw, 6rem);
+  overflow-wrap: anywhere;
+}
+
+.playground-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.playground-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.playground-card h3 {
+  margin-bottom: 0.9rem;
+  font-family: var(--type-display);
+  font-size: clamp(1.45rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  scroll-margin-top: 2rem;
+}
+
+.playground-muted {
+  color: var(--muted);
+}
+
+.playground-button,
+.terminal-form button,
+.skills-filter button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--accent-text);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.playground-button:hover:not(:disabled),
+.skills-filter button:hover,
+.skills-filter button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.playground-button:disabled {
+  color: var(--muted);
+  background: var(--canvas);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.playground-button kbd {
+  font-family: var(--type-mono);
+  font-size: 0.7rem;
+}
+
+.playground-terminal-card {
+  background: var(--recessed);
+  color: var(--text);
+}
+
+.terminal {
+  display: grid;
+  gap: 0.85rem;
+  font-family: var(--type-mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.terminal-hint,
+.terminal-command {
+  color: var(--subtle);
+}
+
+.terminal-history {
+  max-height: 15rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-inline: 0.1rem;
+  white-space: pre-line;
+}
+
+.terminal-history li a {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding-top: 0.5rem;
+  margin-right: 0.75rem;
+}
+
+.terminal-form,
+.assistant-form {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.terminal-form label,
+.assistant-form label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.playground-form-row {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.terminal-form input,
+.assistant-form textarea,
+.palette-dialog input {
+  width: 100%;
+  min-height: 2.75rem;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.terminal-form input {
+  background: var(--canvas);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.terminal-form button {
+  border-color: var(--text);
+}
+
+.terminal-form button:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.assistant-panel,
+.github-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.assistant-example { justify-self: start; }
+
+.assistant-form textarea {
+  resize: vertical;
+}
+
+.assistant-form textarea:disabled {
+  background: var(--canvas);
+  border-color: var(--line);
+}
+
+.assistant-form .playground-button,
+.github-panel .playground-button {
+  justify-self: start;
+}
+
+.assistant-exchanges {
+  max-height: 21rem;
+  overflow: auto;
+  display: grid;
+  gap: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.assistant-exchanges > li,
+.github-repositories > li {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.assistant-answer {
+  margin-top: 0.4rem;
+  white-space: pre-line;
+}
+
+.terminal-history a,
+.playground-links a,
+.github-repositories a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.playground-links a,
+.github-repositories a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.github-repositories p {
+  overflow-wrap: anywhere;
+}
+
+.github-repositories li p:last-child {
+  font-size: 0.8125rem;
+}
+
+.skills-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.skill-sky {
+  position: relative;
+  width: 100%;
+  min-height: 15rem;
+  aspect-ratio: 1.9;
+  margin-block: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 55% 45%, #18181b99, #09090966 82%);
+}
+
+.skill-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(3.5rem, 20%, 7rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff5f5 0%, #ff7878 13%, #ff000075 33%, transparent 68%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+.skill-connections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.skill-connections line { stroke: #babac5; stroke-opacity: 0.64; stroke-width: 1; }
+.skill-connections line[data-active] { stroke: var(--accent); stroke-width: 2; stroke-opacity: 1; }
+
+.skill-star {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.skill-star-dot {
+  width: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 3px #f5f4f525, 0 0 10px #f5f4f590;
+  transform: scale(var(--star-scale, 1));
+  opacity: var(--star-opacity, 0.87);
+}
+
+.skill-star-name {
+  position: absolute;
+  top: calc(50% + 0.65rem);
+  width: max-content;
+  max-width: 5.2rem;
+  padding: 0.08rem 0.23rem;
+  border-radius: 0.2rem;
+  background: var(--canvas);
+  font: 0.625rem/1.2 var(--type-mono);
+  text-align: center;
+  pointer-events: none;
+}
+
+.skill-star:hover .skill-star-dot,
+.skill-star[aria-pressed="true"] .skill-star-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #ff000045, 0 0 12px #ff0000bb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-filter .star-motion-toggle { display: none; }
+}
+
+html:has(.palette-dialog[open]) {
+  overflow: hidden;
+}
+
+.palette-dialog {
+  width: min(calc(100% - 2rem), 34rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.palette-dialog::backdrop {
+  background: rgb(28 29 26 / 52%);
+}
+
+.palette-inner {
+  display: grid;
+  gap: 0.7rem;
+  padding: clamp(0.8rem, 3vw, 1.5rem);
+}
+
+.palette-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+
+.palette-inner nav {
+  display: grid;
+  gap: 0;
+}
+
+.palette-inner nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.palette-inner nav a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .playground-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

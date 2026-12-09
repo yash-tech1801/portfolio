@@ -1,0 +1,159 @@
+@import "tailwindcss" source("..");
+
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("~@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  src: url("~@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display Variable";
+  src: url("~@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  src: url("~@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #0b0b0d;
+  --surface: #161619;
+  --text: #f5f4f5;
+  --muted: #b8b6bb;
+  --accent-text: var(--accent);
+  --line: #38383e;
+  --subtle: #d3d0d5;
+  --recessed: #111114;
+  --accent: #FF0000;
+  --on-accent: #080809;
+  --type-display: "Manrope Variable", Arial, sans-serif;
+  --type-body: "Inter Variable", Arial, sans-serif;
+  --type-editorial: "Playfair Display Variable", Georgia, serif;
+  --type-mono: "JetBrains Mono Variable", Consolas, monospace;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-space: clamp(4rem, 10vw, 10rem);
+  --content-max: 90rem;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent-text: var(--accent-text);
+  --color-line: var(--line);
+  --color-subtle: var(--subtle);
+  --color-recessed: var(--recessed);
+  --color-accent: var(--accent);
+  --font-display: var(--type-display);
+  --font-sans: var(--type-body);
+  --font-editorial: var(--type-editorial);
+  --font-mono: var(--type-mono);
+}
+
+body {
+  isolation: isolate;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--type-body);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px var(--canvas);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset: 1rem auto auto 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.skip-link:focus {
+  opacity: 1;
+  transform: none;
+}
+
+.container-shell {
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-max));
+  margin-inline: auto;
+}
+
+.site-starfield {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.site-background-star {
+  position: absolute;
+  width: var(--star-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px 1px #ffffff90;
+  opacity: 0.45;
+  animation: site-twinkle var(--twinkle-duration) var(--twinkle-delay) ease-in-out infinite;
+}
+
+.site-meteor {
+  position: absolute;
+  top: 4%;
+  left: 28%;
+  width: 3.5rem;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, white);
+  filter: drop-shadow(0 0 4px white);
+  opacity: 0;
+  animation: site-shoot 8.56s 1.2s linear infinite;
+}
+
+.site-meteor:last-child {
+  top: 13%;
+  left: 60%;
+  animation-duration: 13.22s;
+  animation-delay: 6s;
+}
+
+@keyframes site-twinkle {
+  0%, 100% { opacity: 0.18; }
+  45% { opacity: 0.88; }
+}
+
+@keyframes site-shoot {
+  0% { transform: translate(0, 0) rotate(58deg); opacity: 0; }
+  1.5% { opacity: 0.9; }
+  7%, 100% { transform: translate(13rem, 21rem) rotate(58deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-starfield > span { animation: none; }
+}

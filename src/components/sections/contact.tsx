@@ -37,7 +37,7 @@ export function Contact() {
             </ul>
           )}
         </div>
-        {delivery && <ContactForm initialConfig={delivery} />}
+        <ContactForm initialConfig={delivery} email={email} />
       </Container>
     </section>
   );

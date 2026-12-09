@@ -3,8 +3,8 @@ import { ChapterLabel } from "@/components/layout/chapter-label";
 import { Container } from "@/components/layout/container";
 
 const statement = "I’m Yash Vardhan Trivedi, a full-stack developer.".split(" ");
-const context = ("I’ve worked on backend APIs at NIC and built a CRM and websites for AgniVridhi India. " +
-  "I enjoy building the interfaces people use and the APIs and databases behind them.").split(" ");
+const context = ("I’m curious about how things work on the web, from what happens when you click a button to how the data gets back to you. " +
+  "I like trying out ideas in small prototypes and seeing what holds up when someone else uses them.").split(" ");
 const wordCount = statement.length + context.length;
 
 function revealWords(words: string[], offset = 0) {

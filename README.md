@@ -59,6 +59,6 @@ The portfolio runs without provider configuration. Keep private configuration in
 
 ## Contact and sharing
 
-Set `CONTACT_PUBLIC_EMAIL` only to an address approved for public display. The delivery form requires a Resend `CONTACT_API_KEY`, the verified sender `CONTACT_FROM_EMAIL`, and the private recipient `CONTACT_TO_EMAIL`. The recipient and sender stay on the server. The form uses plain-text delivery, retains fields on failure, and retries unchanged submissions with the same idempotency key. Its rate limit is shared within one app process.
+Set `CONTACT_PUBLIC_EMAIL` only to an address approved for public display. The form opens an email draft until direct delivery is configured with a server-side Resend `CONTACT_API_KEY` and verified `CONTACT_FROM_EMAIL`. Direct delivery uses the public address unless you set a private `CONTACT_TO_EMAIL` override. The form uses plain-text delivery, retains fields on failure, and retries unchanged submissions with the same idempotency key. Its rate limit is shared within one app process.
 
 Use `PUBLIC_LINKEDIN_URL` for an approved public LinkedIn profile. GitHub and résumé links reuse the portfolio’s existing configuration. Set `SITE_URL` to the verified HTTPS origin to emit canonical URLs, sitemap entries, and the social preview image. The site remains excluded from indexing until the release phase.

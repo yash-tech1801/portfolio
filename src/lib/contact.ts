@@ -16,7 +16,7 @@ export const getPublicEmail = () => address.safeParse(process.env.CONTACT_PUBLIC
 export function getContactConfig() {
   const key = process.env.CONTACT_API_KEY?.trim();
   const from = address.safeParse(process.env.CONTACT_FROM_EMAIL?.trim()).data;
-  const to = address.safeParse(process.env.CONTACT_TO_EMAIL?.trim()).data;
+  const to = address.safeParse(process.env.CONTACT_TO_EMAIL?.trim() || getPublicEmail()).data;
   return key && from && to ? { key, from, to } : undefined;
 }
 

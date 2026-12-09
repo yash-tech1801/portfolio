@@ -23,21 +23,21 @@ const experiences: readonly Experience[] = [
     id: "nic",
     organization: "NIC",
     role: "Backend internship",
-    status: "draft",
+    status: "approved",
     projects: ["Central Communication System"],
   },
   {
     id: "sisl-infotech",
     organization: "SISL Infotech",
     role: "Frontend internship",
-    status: "draft",
+    status: "approved",
     projects: ["Delhi Solar Scheme", "Banknet.com"],
   },
   {
     id: "gla-university",
     organization: "GLA University",
     role: "B.Tech in Computer Science",
-    status: "draft",
+    status: "approved",
   },
 ];
 

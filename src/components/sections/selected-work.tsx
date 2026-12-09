@@ -12,16 +12,21 @@ function projectAnchor(project: Project) {
 function FeaturedProject({ project }: { project: Project }) {
   const approved = project.status === "approved" ? project : undefined;
   const anchor = projectAnchor(project);
+  const caseLabel = approved ? "Read case study" : "Preview case study";
 
   return (
     <article className="project-card" id={anchor} aria-labelledby={`${anchor}-title`} tabIndex={-1}>
-      <ProjectMedia screenshot={approved?.screenshots[0]} draft={!approved} showcase />
+      {(approved?.screenshots.length || !approved) ? (
+        <Link className="project-media-link" href={getProjectPath(project)}>
+          <ProjectMedia screenshot={approved?.screenshots[0]} draft={!approved} showcase />
+        </Link>
+      ) : null}
       <div className="project-card-content">
         <h3 id={`${anchor}-title`} className="project-card-title">{project.title}</h3>
         {approved && (
           <>
-            <p className="project-role">{approved.role}</p>
             <p className="project-problem">{approved.problem}</p>
+            <p className="project-role">{approved.role}</p>
             {approved.stack.length > 0 && (
               <ul className="project-stack" aria-label="Technologies">
                 {approved.stack.map((item) => <li key={item}>{item}</li>)}
@@ -32,9 +37,9 @@ function FeaturedProject({ project }: { project: Project }) {
         <Link
           href={getProjectPath(project)}
           className="project-case-link"
-          aria-label={`${approved ? "Read" : "Preview"} ${project.title} case study`}
+          aria-label={`${caseLabel} for ${project.title}`}
         >
-          {approved ? "Read case study" : "Preview case study"} <span aria-hidden="true">↗</span>
+          {caseLabel} <span aria-hidden="true">↗</span>
         </Link>
         {approved && <ProjectLinks repoUrl={approved.repoUrl} liveUrl={approved.liveUrl} />}
       </div>

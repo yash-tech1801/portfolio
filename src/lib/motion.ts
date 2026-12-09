@@ -4,29 +4,14 @@ import { animateManifesto } from "./manifesto-motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const desktopMotion =
-  "(min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
-
 const reveal = { duration: 0.6, ease: "power3.out", scaleX: 0.15 };
 
-export function mountReveals(scope: HTMLElement) {
+export function mountReveals(scope: HTMLElement, desktopMotion: string) {
   const media = gsap.matchMedia(scope);
 
   media.add(desktopMotion, () => {
     const hero = scope.querySelector<HTMLElement>("[data-hero]");
     if (hero) animateHero(hero);
-
-    const about = scope.querySelector<HTMLElement>("[data-about-reveal]");
-    const aboutWords = about?.querySelectorAll<HTMLElement>("[data-about-word]");
-    if (about && aboutWords?.length) {
-      gsap.from(aboutWords, {
-        color: getComputedStyle(about).getPropertyValue("--muted").trim(),
-        ease: "none",
-        duration: 0.24,
-        stagger: 0.08,
-        scrollTrigger: { trigger: about.closest("section") ?? about, start: "top 80%", end: "bottom 55%", scrub: true },
-      });
-    }
 
     for (const target of scope.querySelectorAll<HTMLElement>('[data-reveal="entry"]')) {
       gsap.from(target, { ...reveal });
@@ -78,7 +63,7 @@ export function mountReveals(scope: HTMLElement) {
     }
 
     // Fonts can shift scroll thresholds after the page has rendered.
-    let active = Boolean(hero || about || journey) || scrollTargets.length + workMedia.length + processArt.length > 0;
+    let active = Boolean(hero || journey) || scrollTargets.length + workMedia.length + processArt.length > 0;
     if (active) {
       void document.fonts.ready.then(() => {
         if (active) ScrollTrigger.refresh();
@@ -87,7 +72,6 @@ export function mountReveals(scope: HTMLElement) {
 
     return () => {
       active = false;
-      aboutWords?.forEach((word) => word.style.removeProperty("color"));
       workMedia.forEach((item) => {
         item.style.removeProperty("clip-path");
         item.style.removeProperty("opacity");

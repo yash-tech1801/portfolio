@@ -173,23 +173,26 @@ html:has(.menu-dialog[open]) {
 
 .hero-identity {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  flex-direction: column;
   gap: 0.85rem;
   margin-top: 1.2rem;
 }
 
 .hero-identity p {
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  font-weight: 600;
+  flex-basis: 100%;
+  font-family: var(--type-display);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
 .hero-cta {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(0.875rem, 2vw, 1.5rem);
   min-height: 2.75rem;
   padding: 0.65rem 1rem 0.65rem 1.15rem;
   border-radius: 999px;
@@ -202,6 +205,14 @@ html:has(.menu-dialog[open]) {
 .hero-cta:hover {
   box-shadow: inset 0 0 0 2px var(--on-accent);
 }
+
+.hero-cta-secondary {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  color: var(--text);
+}
+
+.hero-cta-secondary:hover { border-color: var(--accent); }
 
 .hero-cta > span {
   font-size: 1.15em;
@@ -220,7 +231,7 @@ html:has(.menu-dialog[open]) {
   aspect-ratio: 10 / 9;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 53% 49%, rgb(255 0 0 / 20%), transparent 61%),
+    radial-gradient(ellipse at 53% 49%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 61%),
     radial-gradient(ellipse at 53% 47%, rgb(103 103 110 / 22%), transparent 71%);
 }
 
@@ -298,8 +309,6 @@ html:has(.menu-dialog[open]) {
 
 @media (min-width: 40rem) {
   .hero-identity {
-    align-items: center;
-    flex-direction: row;
     gap: 1.5rem;
   }
 }

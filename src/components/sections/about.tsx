@@ -1,7 +1,19 @@
+import { Fragment, type CSSProperties } from "react";
 import { ChapterLabel } from "@/components/layout/chapter-label";
 import { Container } from "@/components/layout/container";
 
-const statement = "Curiosity starts the work. Useful software gives it direction.";
+const statement = "I’m Yash Vardhan Trivedi, a full-stack developer.".split(" ");
+const context = ("I’ve worked on backend APIs at NIC and built a CRM and websites for AgniVridhi India. " +
+  "I enjoy building the interfaces people use and the APIs and databases behind them.").split(" ");
+const wordCount = statement.length + context.length;
+
+function revealWords(words: string[], offset = 0) {
+  return words.map((word, index) => (
+    <Fragment key={`${index}-${word}`}>
+      {index > 0 ? " " : ""}<span style={{ "--word-reveal-start": `${27 + (index + offset) * (32 / wordCount)}%` } as CSSProperties}>{word}</span>
+    </Fragment>
+  ));
+}
 
 export function About() {
   return (
@@ -9,16 +21,9 @@ export function About() {
       <Container className="about-grid">
         <ChapterLabel index={2} title="About" />
         <div className="about-story">
-          <h2 className="chapter-heading" id="about" tabIndex={-1}>Where software meets intelligence.</h2>
-          <p className="about-statement" data-about-reveal>
-            {statement.split(" ").map((word, index) => (
-              <span key={word} data-about-word>{index > 0 ? " " : ""}{word}</span>
-            ))}
-          </p>
-          <p className="about-context">
-            Yash Vardhan Trivedi works across the stack, from application logic and data to the interfaces people use.
-            He explores where AI can make those applications more useful.
-          </p>
+          <h2 className="chapter-heading" id="about" tabIndex={-1}>About me.</h2>
+          <p className="about-statement">{revealWords(statement)}</p>
+          <p className="about-context">{revealWords(context, statement.length)}</p>
         </div>
       </Container>
     </section>

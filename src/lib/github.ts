@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { getVisibleProjects } from "@/content/projects";
+import { githubUsername } from "@/content/profile";
 
 const repository = z.object({
   name: z.string().min(1).max(100),
@@ -31,8 +32,8 @@ let failure: { username: string; code: "rate_limited" | "unavailable"; retryAt: 
 let pending: { username: string; promise: Promise<LoadResult> } | undefined;
 
 export function getGitHubUsername() {
-  const username = process.env.GITHUB_USERNAME?.trim().toLowerCase();
-  return username && /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(username) ? username : undefined;
+  const username = process.env.GITHUB_USERNAME?.trim().toLowerCase() || githubUsername;
+  return /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(username) ? username : undefined;
 }
 
 function findPublicRepos(payload: unknown, username: string): Repository[] {

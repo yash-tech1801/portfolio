@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { getVisibleExperience } from "@/content/experience";
-import { profile } from "@/content/profile";
+import { getResumeHref, profile } from "@/content/profile";
 import { getProjectPath, getVisibleProjects } from "@/content/projects";
 
 type Source = { title: string; url: string };
@@ -28,11 +28,13 @@ function getFacts(): Fact[] {
     text: `${profile.name} is an ${profile.positioning}.`,
     source: { title: "Portfolio introduction", url: "/#home" },
   }];
+  const resume = getResumeHref();
+  if (resume) facts.push({ id: "resume", text: `Download ${profile.name}’s résumé.`, source: { title: "Download résumé", url: resume } });
   for (const project of getVisibleProjects()) {
     if (project.status !== "approved") continue;
     facts.push({
       id: `project:${project.slug}`,
-      text: `${project.title}. ${project.summary} Role: ${project.role}.`.slice(0, 650),
+      text: `${project.title}. ${project.summary} ${project.role} Technologies: ${project.stack.join(", ")}.`.slice(0, 650),
       source: { title: project.title, url: getProjectPath(project) },
     });
   }

@@ -10,7 +10,8 @@ export const contactInput = z.strictObject({
 
 const address = z.email().max(254);
 const receipt = z.object({ id: z.string().min(1) });
-export const getPublicEmail = () => address.safeParse(process.env.CONTACT_PUBLIC_EMAIL?.trim()).data;
+export const getPublicEmail = () => address.safeParse(process.env.CONTACT_PUBLIC_EMAIL?.trim()).data
+  ?? "trivediyash026@gmail.com";
 
 export function getContactConfig() {
   const key = process.env.CONTACT_API_KEY?.trim();

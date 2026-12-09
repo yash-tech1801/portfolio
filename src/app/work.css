@@ -75,6 +75,10 @@
   --plate-accent: #7b7b7b;
 }
 
+.project-media-link { display: block; border-radius: 1rem; }
+.project-media-link:hover .project-media { outline: 1px solid var(--accent); }
+.project-problem + .project-role { margin-top: 0.65rem; }
+
 .work-featured > li:nth-child(2) .project-card { --plate-accent: #858585; }
 .work-featured > li:nth-child(3) .project-card { --plate-accent: #808080; }
 

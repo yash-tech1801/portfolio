@@ -1,9 +1,11 @@
 import { Container } from "@/components/layout/container";
 import { HeroArtwork } from "@/components/three/hero-artwork";
+import { getResumeHref } from "@/content/profile";
 
 const headline = ["Think differently.", "Build", "intelligently."];
 
 export function Hero() {
+  const resume = getResumeHref();
   return (
     <section className="hero" id="home" data-hero aria-labelledby="hero-heading">
       <Container className="hero-grid">
@@ -23,6 +25,7 @@ export function Hero() {
             <a className="hero-cta" href="#work">
               View work <span aria-hidden="true">↘</span>
             </a>
+            {resume && <a className="hero-cta hero-cta-secondary" href={resume} download>Download Résumé <span aria-hidden="true">↓</span></a>}
           </div>
         </div>
         <div className="hero-art" data-hero-art-drift>

@@ -6,7 +6,7 @@ import { GitHubPanel } from "@/components/playground/github-panel";
 import { Skills, type VerifiedSkill } from "@/components/playground/skills";
 import { Terminal } from "@/components/playground/terminal";
 import { getVisibleExperience } from "@/content/experience";
-import { getResumeHref, profile } from "@/content/profile";
+import { getResumeHref, githubUsername, profile } from "@/content/profile";
 import { getProjectPath, getVisibleProjects } from "@/content/projects";
 import { getAssistantConfig } from "@/lib/ai";
 import { getGitHubUsername } from "@/lib/github";
@@ -26,13 +26,17 @@ const destinations = [
 
 const portfolio = { label: "This portfolio", href: "#home" };
 const portfolioStack = ["TypeScript", "Next.js", "React", "Tailwind CSS", "GSAP", "Three.js"];
+const featuredSkills = ["Java", "Node.js", "Python", "SQL", "PostgreSQL", "React"];
+const javaPractice = { label: "Java DSA practice", href: `https://github.com/${githubUsername}/DSA` };
 
 export function Playground() {
   const approved = getVisibleProjects().filter((project) => project.status === "approved");
   const projectLinks = approved.map((project) => ({ label: project.title, href: getProjectPath(project) }));
-  const skillProjects = [portfolio, ...projectLinks.filter((_, index) => approved[index].stack.some((skill) => skill.trim()))];
+  const skillProjects = [portfolio, ...projectLinks, javaPractice];
   const bySkill = new Map<string, VerifiedSkill>();
+  for (const name of featuredSkills) bySkill.set(name.toLowerCase(), { name, projects: [] });
   for (const name of portfolioStack) bySkill.set(name.toLowerCase(), { name, projects: [portfolio] });
+  bySkill.get("java")?.projects.push(javaPractice);
   approved.forEach((project, index) => {
     for (const label of project.stack) {
       const name = label.trim();
@@ -44,8 +48,9 @@ export function Playground() {
       bySkill.set(key, skill);
     }
   });
-  const skills = [...bySkill.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const skills = [...bySkill.values()];
   const resume = getResumeHref();
+  const showAssistant = process.env.ENABLE_PORTFOLIO_ASSISTANT === "true" && Boolean(getAssistantConfig());
 
   return (
     <section className="playground-chapter" aria-labelledby="playground">
@@ -67,15 +72,15 @@ export function Playground() {
               resume,
             }} />
           </section>
-          <section aria-labelledby="playground-assistant" className="playground-card">
+          {showAssistant && <section aria-labelledby="playground-assistant" className="playground-card">
             <h3 id="playground-assistant">Ask Yash AI</h3>
-            <AssistantPanel initialConfig={Boolean(getAssistantConfig())} />
-          </section>
+            <AssistantPanel initialConfig />
+          </section>}
           <section aria-labelledby="playground-github" className="playground-card">
             <h3 id="playground-github">GitHub</h3>
             <GitHubPanel initialConfig={Boolean(getGitHubUsername())} />
           </section>
-          <section aria-labelledby="playground-skills" className="playground-card">
+          <section aria-labelledby="playground-skills" className="playground-card playground-skills-card">
             <h3 id="playground-skills" tabIndex={-1}>Skills constellation</h3>
             <Skills skills={skills} projects={skillProjects} />
           </section>

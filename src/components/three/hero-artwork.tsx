@@ -75,7 +75,7 @@ export function HeroArtwork() {
   return (
     <div className="artwork-frame" ref={frame}>
       <Image className="artwork-poster" src={sculpturePoster} alt="" loading="eager"
-        sizes="(min-width: 1024px) 44vw, (min-width: 768px) 55vw, 93vw" />
+        sizes="(min-width: 1024px) 44vw, (min-width: 500px) 448px, 90vw" />
       {showScene && (
         <div className="artwork-scene" data-ready={ready} aria-hidden="true">
           <ArtworkBoundary>

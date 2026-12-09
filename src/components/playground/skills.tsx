@@ -1,22 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { TerminalLink } from "@/lib/terminal";
 
 export type VerifiedSkill = { name: string; projects: TerminalLink[] };
 
-const positions = [
-  [20, 68], [22, 30], [50, 20], [76, 28], [80, 63], [51, 78],
-] as const;
 const center = 50;
 
 export function Skills({ skills, projects }: { skills: VerifiedSkill[]; projects: TerminalLink[] }) {
   const [selected, setSelected] = useState<string>();
   const [paused, setPaused] = useState(false);
+  const [columns, setColumns] = useState(3);
   const sky = useRef<HTMLDivElement>(null);
   const elapsed = useRef<number[]>([]);
   const matching = skills.find(({ name }) => name === selected)?.projects ?? projects;
-  const starCount = Math.min(skills.length, positions.length);
+  const rows = Math.ceil(skills.length / columns);
+  const positions = useMemo(() => {
+    const topRows = Math.ceil(rows / 2);
+    return Array.from({ length: skills.length }, (_, index) => {
+      const row = Math.floor(index / columns);
+      const rowSize = Math.min(columns, skills.length - row * columns);
+      const column = index % columns;
+      const x = center + (column - (rowSize - 1) / 2) * (92 / columns) + Math.sin(row * 2.4) * 1.6;
+      const y = row < topRows
+        ? 5 + ((row + 0.5) / topRows) * 37
+        : 56 + ((row - topRows + 0.5) / (rows - topRows)) * 37;
+      return [x, y + Math.sin(index * 1.8) * 1.4];
+    });
+  }, [columns, rows, skills.length]);
+
+  useEffect(() => {
+    const field = sky.current;
+    if (!field) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      setColumns(width >= 760 ? 7 : width >= 470 ? 5 : 3);
+    });
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, [skills.length]);
 
   useEffect(() => {
     const field = sky.current;
@@ -34,12 +56,12 @@ export function Skills({ skills, projects }: { skills: VerifiedSkill[]; projects
         const time = reduceMotion ? 0 : (elapsed.current[index] ?? 0) + delta;
         elapsed.current[index] = time;
         const [baseX, baseY] = positions[index];
-        const horizontal = 6 * Math.sin(time * (0.31 + index * 0.041)) * Math.cos(index * 1.8);
-        const vertical = 8 * Math.sin(time * (0.43 - index * 0.025)) * Math.cos(index * 2.4);
+        const horizontal = (12 / columns) * Math.sin(time * (0.31 + index * 0.013)) * Math.cos(index * 1.8);
+        const vertical = (9 / rows) * Math.sin(time * (0.43 + index * 0.017)) * Math.cos(index * 2.4);
         const depth = 0.18 * Math.sin(time * (0.29 + index * 0.029)) * Math.cos(index * 2.9);
         const perspective = 1 / (1 - depth);
-        const x = center + (baseX - center + horizontal) * perspective;
-        const y = center + (baseY - center + vertical) * perspective;
+        const x = baseX + horizontal + (baseX - center) * depth * 0.25;
+        const y = baseY + vertical + (baseY - center) * depth * 0.25;
         button.style.left = `${x}%`;
         button.style.top = `${y}%`;
         button.style.setProperty("--star-scale", String(perspective));
@@ -74,16 +96,16 @@ export function Skills({ skills, projects }: { skills: VerifiedSkill[]; projects
       preference.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncMotion);
     };
-  }, [paused, starCount]);
+  }, [columns, paused, positions, rows]);
 
   if (!skills.length) return <p className="playground-muted">Skill-to-project links will appear when their case studies are approved.</p>;
-  const stars = skills.slice(0, positions.length);
 
   return (
     <>
-      <div ref={sky} className="skill-sky" role="group" aria-label="Select a constellation star to filter projects">
+      <div ref={sky} className="skill-sky" role="group" aria-label="Select a constellation star to filter projects"
+        style={{ "--star-rows": rows, "--star-columns": columns } as CSSProperties}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="skill-connections" aria-hidden="true">
-          {stars.map(({ name }, index) => (
+          {skills.map(({ name }, index) => (
             <line key={name}
               x1={center} y1={center} x2={positions[index][0]} y2={positions[index][1]}
               data-active={selected === name || undefined}
@@ -91,7 +113,7 @@ export function Skills({ skills, projects }: { skills: VerifiedSkill[]; projects
           ))}
         </svg>
         <span className="skill-center" aria-hidden="true" />
-        {stars.map(({ name }, index) => (
+        {skills.map(({ name }, index) => (
           <button className="skill-star" key={name} type="button"
             style={{ left: `${positions[index][0]}%`, top: `${positions[index][1]}%` }}
             aria-pressed={selected === name} onClick={() => setSelected(selected === name ? undefined : name)}>
@@ -105,14 +127,11 @@ export function Skills({ skills, projects }: { skills: VerifiedSkill[]; projects
         <button className="star-motion-toggle" type="button" onClick={() => setPaused(!paused)}>
           {paused ? "Resume stars" : "Pause stars"}
         </button>
-        {skills.slice(positions.length).map(({ name }) => (
-          <button key={name} type="button" aria-pressed={selected === name} onClick={() => setSelected(name)}>{name}</button>
-        ))}
       </div>
       <p className="sr-only" role="status">{matching.length} {matching.length === 1 ? "project" : "projects"} shown.</p>
-      <ul className="playground-links" aria-label={selected ? `Projects using ${selected}` : "Projects with verified skills"}>
+      {matching.length ? <ul className="playground-links" aria-label={selected ? `Projects using ${selected}` : "Projects with verified skills"}>
         {matching.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
-      </ul>
+      </ul> : <p className="playground-muted">No public project linked for {selected} yet.</p>}
     </>
   );
 }

@@ -38,6 +38,35 @@
   max-width: 64rem;
 }
 
+@media (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
+  @supports (animation-timeline: view()) {
+    .about-chapter {
+      min-height: 190svh;
+      padding-block: 0;
+      view-timeline: --about-scroll block;
+    }
+
+    .about-grid {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      padding-block: clamp(2rem, 5svh, 4rem);
+      align-content: center;
+    }
+
+    .about-story :is(.about-statement, .about-context) > span {
+      animation: about-word-brighten linear both;
+      animation-timeline: --about-scroll;
+      animation-range: cover var(--word-reveal-start) cover calc(var(--word-reveal-start) + 4%);
+    }
+
+    @keyframes about-word-brighten {
+      from { opacity: 0.38; }
+      to { opacity: 1; }
+    }
+  }
+}
+
 .about-statement {
   max-width: 28ch;
   margin-top: clamp(1.75rem, 4vw, 3rem);
